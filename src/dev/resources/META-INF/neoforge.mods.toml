@@ -1,0 +1,8 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="peris_tweaks_dev"
+version="1"
+displayName="Peri's Tweaks: screenshots"

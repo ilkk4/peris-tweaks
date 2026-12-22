@@ -5,8 +5,18 @@
   "plugin": "dev.peri.tweaks.mixin.OptionalModMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "copycats.EntityMixin",
     "create.elevator.ElevatorContactBlockEntityMixin",
     "create.elevator.ElevatorContraptionMixin"
+  ],
+  "client": [
+    "copycats.CopycatRenderContextMixin",
+    "copycats.CopycatSlopeModelCoreMixin",
+    "copycats.CopycatStairsModelCoreMixin",
+    "copycats.QuadUVUpdateMixin",
+    "create.copycat.BakedModelHelperMixin",
+    "create.copycat.CopycatPieceMixin",
+    "create.copycat.SpriteContentsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

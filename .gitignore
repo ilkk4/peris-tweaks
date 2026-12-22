@@ -41,5 +41,6 @@ repo/
 
 ### Peri's Tweaks ###
 run-gametest/
+run-shots/
 # Machine-only notes for an AI agent (the owner's live-game notes live here)
 *.local.md

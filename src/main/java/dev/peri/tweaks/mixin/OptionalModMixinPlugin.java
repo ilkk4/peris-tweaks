@@ -15,7 +15,8 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 public final class OptionalModMixinPlugin implements IMixinConfigPlugin {
     private static final String PACKAGE = "dev.peri.tweaks.mixin.";
     private static final Map<String, String> REQUIRED_MOD_BY_SUBPACKAGE = Map.of(
-            PACKAGE + "create.", "create");
+            PACKAGE + "create.", "create",
+            PACKAGE + "copycats.", "copycats");
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {

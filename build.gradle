@@ -17,6 +17,14 @@ base {
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
+// Development helpers: on the classpath of the shots run only, never in the jar.
+sourceSets {
+    dev {
+        compileClasspath += main.output + main.compileClasspath
+        runtimeClasspath += main.output + main.runtimeClasspath
+    }
+}
+
 neoForge {
     version = project.neo_version
 
@@ -30,6 +38,17 @@ neoForge {
             client()
         }
 
+        // A client that photographs copycats and walks over slopes in a scratch world, then quits: run-shots/screenshots.
+        shots {
+            client()
+            gameDirectory = project.file('run-shots')
+            jvmArgument '-Xmx4G'
+            sourceSet = sourceSets.dev
+            programArguments.addAll('--width', '1600', '--height', '900')
+            systemProperty 'peris.pictures', project.hasProperty('pictures').toString()
+            systemProperty 'peris.label', project.hasProperty('label') ? project.property('label') : 'now'
+        }
+
         configureEach {
             logLevel = org.slf4j.event.Level.INFO
         }
@@ -38,6 +57,9 @@ neoForge {
     mods {
         "${mod_id}" {
             sourceSet(sourceSets.main)
+        }
+        peris_tweaks_dev {
+            sourceSet(sourceSets.dev)
         }
     }
 }
@@ -67,7 +89,9 @@ dependencies {
     for (dep in ['create_dep', 'ponder_dep', 'flywheel_dep']) {
         compileOnly project.property(dep)
     }
+    compileOnly(project.property('copycats_dep')) { transitive = false }
     localRuntime project.property('create_dep')
+    localRuntime project.property('copycats_dep')
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
